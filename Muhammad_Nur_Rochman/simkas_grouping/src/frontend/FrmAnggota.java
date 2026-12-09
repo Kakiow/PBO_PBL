@@ -23,16 +23,11 @@ public class FrmAnggota extends javax.swing.JFrame {
     public FrmAnggota() {
         initComponents();
 
-        setTitle("SIMKAS - Daftar Anggota");
         setLocationRelativeTo(null);
 
         grupService = new GrupService(new GrupRepositoryDB());
 
         modelTabel = (DefaultTableModel) tblAnggota.getModel();
-
-        cmbPeran.setModel(new javax.swing.DefaultComboBoxModel<>(
-                new String[]{"Admin", "Bendahara", "Anggota"}
-        ));
     }
 
     public FrmAnggota(int idGrup, int idPengguna) {
@@ -103,6 +98,8 @@ public class FrmAnggota extends javax.swing.JFrame {
         btnHapus = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("SIMKAS - Daftar Anggota");
+        setResizable(false);
 
         lblJudul.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
         lblJudul.setText("Daftar Anggota");

@@ -16,8 +16,7 @@ public class FrmDetailGrup extends javax.swing.JFrame {
 
     public FrmDetailGrup() {
         initComponents();
-
-        setTitle("SIMKAS - Detail Grup");
+        
         setLocationRelativeTo(null);
 
         grupService = new GrupService(new GrupRepositoryDB());
@@ -55,6 +54,8 @@ public class FrmDetailGrup extends javax.swing.JFrame {
         btnAnggota = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("SIMKAS - Detail Grup");
+        setResizable(false);
 
         lblJudul.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
         lblJudul.setText("Detail Grup");
@@ -142,7 +143,7 @@ public class FrmDetailGrup extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSimpan)
                     .addComponent(btnAnggota))
-                .addContainerGap(42, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
