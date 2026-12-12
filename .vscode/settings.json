@@ -1,0 +1,6 @@
+{
+  "java.project.sourcePaths": ["."],
+  "java.project.referencedLibraries": [
+    "Oktavian_Kusuma_Alghifari\\PencatatanTransaksi\\postgresql-42.7.15.jar"
+  ]
+}

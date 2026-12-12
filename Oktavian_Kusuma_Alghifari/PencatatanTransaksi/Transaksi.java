@@ -3,7 +3,7 @@ package Oktavian_Kusuma_Alghifari.PencatatanTransaksi;
 import java.time.LocalDate;
 
 public abstract class Transaksi {
-    private int idTransaksi;
+    private long idTransaksi;
     private KategoriTransaksi kategori;
     private long jumlah;
     private LocalDate tanggal;
@@ -16,7 +16,7 @@ public abstract class Transaksi {
         this.keterangan = keterangan;
     }
 
-    public Transaksi(int idTransaksi, KategoriTransaksi kategori, long jumlah, LocalDate tanggal, String keterangan) {
+    public Transaksi(long idTransaksi, KategoriTransaksi kategori, long jumlah, LocalDate tanggal, String keterangan) {
         this.idTransaksi = idTransaksi;
         this.kategori = kategori;
         this.jumlah = jumlah;
@@ -26,11 +26,11 @@ public abstract class Transaksi {
 
     public abstract String getJenis();
 
-    public int getIdTransaksi() {
+    public long getIdTransaksi() {
         return idTransaksi;
     }
 
-    public void setIdTransaksi(int idTransaksi) {
+    public void setIdTransaksi(long idTransaksi) {
         this.idTransaksi = idTransaksi;
     }
 

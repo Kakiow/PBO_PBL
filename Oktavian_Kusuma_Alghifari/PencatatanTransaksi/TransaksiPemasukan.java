@@ -7,7 +7,7 @@ public class TransaksiPemasukan extends Transaksi {
         super(kategori, jumlah, tanggal, keterangan);
     }
 
-    public TransaksiPemasukan(int idTransaksi, KategoriTransaksi kategori, long jumlah, LocalDate tanggal, String keterangan) {
+    public TransaksiPemasukan(long idTransaksi, KategoriTransaksi kategori, long jumlah, LocalDate tanggal, String keterangan) {
         super(idTransaksi, kategori, jumlah, tanggal, keterangan);
     }
 

@@ -1,7 +1,7 @@
 package Oktavian_Kusuma_Alghifari.PencatatanTransaksi;
 
 public class KategoriTransaksi {
-    private int idKategori;
+    private long idKategori;
     private String namaKategori;
     private String jenisTransaksi;
 
@@ -10,17 +10,17 @@ public class KategoriTransaksi {
         this.jenisTransaksi = jenisTransaksi;
     }
 
-    public KategoriTransaksi(int idKategori, String namaKategori, String jenisTransaksi) {
+    public KategoriTransaksi(long idKategori, String namaKategori, String jenisTransaksi) {
         this.idKategori = idKategori;
         this.namaKategori = namaKategori;
         this.jenisTransaksi = jenisTransaksi;
     }
 
-    public int getIdKategori() {
+    public long getIdKategori() {
         return idKategori;
     }
 
-    public void setIdKategori(int idKategori) {
+    public void setIdKategori(long idKategori) {
         this.idKategori = idKategori;
     }
 
