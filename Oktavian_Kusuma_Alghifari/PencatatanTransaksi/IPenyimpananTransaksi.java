@@ -8,4 +8,5 @@ public interface IPenyimpananTransaksi {
     public abstract boolean hapus(long idTransaksi);
     public abstract ArrayList<Transaksi> tampilkanSemua();
     public abstract Transaksi cariBerdasarkanId(long idTransaksi);
+    public abstract ArrayList<KategoriTransaksi> tampilkanSemuaKategori();
 }

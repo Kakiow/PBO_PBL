@@ -23,11 +23,21 @@ public class SimpanTransaksi implements IPenyimpananTransaksi {
             ps.setLong(3, transaksi.getJumlah());
             ps.setDate(4, java.sql.Date.valueOf(transaksi.getTanggal()));
             ps.setString(5, transaksi.getKeterangan());
-            ps.setLong(6, transaksi.getIdTransaksi());
 
-            return ps.executeUpdate() > 0;
+            int hasil = ps.executeUpdate();
+
+            if (hasil > 0) {
+                try (ResultSet rs = ps.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        transaksi.setIdTransaksi(rs.getLong(1));
+                    }
+                }
+                return true;
+            }
+
+            return false;
         } catch (SQLException e) {
-            throw new RuntimeException("Gagal ubah transaksi: " + e.getMessage(), e);
+            throw new RuntimeException("Gagal simpan transaksi: " + e.getMessage(), e);
         }
     }
 
@@ -90,5 +100,39 @@ public class SimpanTransaksi implements IPenyimpananTransaksi {
             return new TransaksiPengeluaran(id, kategori, jumlah, tanggal, keterangan);
         }
         throw new SQLException("Jenis transaksi tidak dikenal: " + jenis);
+    }
+
+    @Override
+    public boolean ubah(Transaksi transaksi) {
+        String sql = "UPDATE transaksi SET " + "id_kategori = ?, " + "jenis_transaksi = ?, " + "jumlah = ?, " + "tanggal = ?, " + "keterangan = ? " + "WHERE id_transaksi = ?";
+
+        try (PreparedStatement ps = koneksi.prepareStatement(sql)) {
+            ps.setLong(1, transaksi.getKategori().getIdKategori());
+            ps.setString(2, transaksi.getJenis());
+            ps.setLong(3, transaksi.getJumlah());
+            ps.setDate(4, java.sql.Date.valueOf(transaksi.getTanggal()));
+            ps.setString(5, transaksi.getKeterangan());
+            ps.setLong(6, transaksi.getIdTransaksi());
+            
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal ubah transaksi: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public ArrayList<KategoriTransaksi> tampilkanSemuaKategori() {
+        ArrayList<KategoriTransaksi> daftarKategori = new ArrayList<>();
+        String sql = "SELECT *FROM kategori_transaksi ORDER BY id_kategori";
+
+        try (PreparedStatement ps =koneksi.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                KategoriTransaksi kategori = new KategoriTransaksi(rs.getLong("id_kategori"), rs.getString("nama_kategori"), rs.getString("jenis_transaksi"));
+                daftarKategori.add(kategori);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Gagal menampilkan kategori: " + e.getMessage(), e);
+        }
+        return daftarKategori;
     }
 }
