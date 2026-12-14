@@ -1,11 +1,8 @@
 {
   "java.project.sourcePaths": [
-    "EachMember/Ibni_Andarta/PembayaranVerifikasi/src",
-    "EachMember/Muhammad_Ferdi_Afiyanto/src/main/java",
-    "EachMember/Muhammad_Nur_Rochman/simkas_grouping_cli/src"
+    "All/Simkas/src"
   ],
   "java.project.referencedLibraries": [
-    "EachMember/Muhammad_Ferdi_Afiyanto/lib/**/*.jar",
-    "EachMember/Muhammad_Nur_Rochman/simkas_grouping_cli/lib/**/*.jar"
+    "All/Simkas/lib/**/*.jar"
   ]
 }
