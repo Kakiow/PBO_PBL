@@ -1,0 +1,4 @@
+build/
+hasil/
+.tmp-pg/
+*.class
