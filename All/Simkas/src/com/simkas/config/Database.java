@@ -15,7 +15,7 @@ import java.util.Properties;
  * Membaca config/database.properties dan mengizinkan override lewat environment variable.
  */
 public class Database {
-    private static final Path DEFAULT_PROPS_PATH = Path.of("config", "database.properties");
+    private static final Path DEFAULT_PROPS_PATH = resolveBaseDir().resolve("config").resolve("database.properties");
 
     private final String url;
     private final String user;
@@ -62,6 +62,17 @@ public class Database {
 
     public String keterangan() {
         return url + " (pengguna " + user + ")";
+    }
+
+    public static Path resolveBaseDir() {
+        Path sub = Path.of("All", "Simkas");
+        if (Files.isDirectory(sub.resolve("src"))) {
+            return sub;
+        }
+        if (Files.isDirectory(Path.of("src", "com", "simkas"))) {
+            return Path.of(".");
+        }
+        return sub;
     }
 
     private static Properties loadDefaultProperties() {

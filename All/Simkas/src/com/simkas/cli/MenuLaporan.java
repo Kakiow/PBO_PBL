@@ -52,7 +52,7 @@ public class MenuLaporan {
                 return;
             }
 
-            Path folder = Path.of("hasil");
+            Path folder = resolveFolderHasil();
             Files.createDirectories(folder);
 
             if ("1".equals(pilih) || "3".equals(pilih)) {
@@ -71,5 +71,9 @@ public class MenuLaporan {
         } catch (SQLException | IOException | RuntimeException e) {
             System.out.println("Error: " + e.getMessage());
         }
+    }
+
+    public static Path resolveFolderHasil() {
+        return Database.resolveBaseDir().resolve("hasil").toAbsolutePath().normalize();
     }
 }
