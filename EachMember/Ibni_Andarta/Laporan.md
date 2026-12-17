@@ -1,115 +1,41 @@
 # Laporan Modul Pembayaran & Verifikasi (SIMKAS - Java OOP CLI)
 
 - **Nama:** Ibni Andarta
-- **Modul:** Pembayaran & Verifikasi (`tagihan/bayar.php` + `pembayaran/index.php`)
-- **Antarmuka:** Terminal / *Command-Line Interface* (CLI)
+- **Modul:** Tagihan, Pembayaran, dan Verifikasi (`tagihan/bayar.php` & `pembayaran/index.php`)
+- **Lokasi Kode Terintegrasi:** `All/Simkas/src/com/simkas/pembayaran/` (14 file) & `All/Simkas/src/com/simkas/cli/MenuPembayaran.java` (1 file)
 
 ---
 
-## 1. Diagram Class Modul
+## 1. Class Diagram Modul (15 Class/Interface)
 
-```mermaid
-classDiagram
-    class Pembayaran {
-        <<abstract>>
-        -long idPembayaran
-        -String namaAnggota
-        -String judulTagihan
-        -double jumlah
-        -LocalDateTime tanggalPembayaran
-        -String berkasBukti
-        -String status
-        -String diverifikasiOleh
-        -String catatanPenolakan
-        +getNamaMetode()* String
-        +wajibBukti()* boolean
-        +validasiKelengkapan()* void
-        +getRingkasanBukti()* String
-        +setujui(String verifikator) void
-        +tolak(String verifikator, String alasan) void
-    }
-
-    class PembayaranTunai {
-        +getNamaMetode() String
-        +wajibBukti() boolean
-        +validasiKelengkapan() void
-        +getRingkasanBukti() String
-    }
-
-    class PembayaranNonTunai {
-        -String namaKanal
-        +getNamaMetode() String
-        +wajibBukti() boolean
-        +validasiKelengkapan() void
-        +getRingkasanBukti() String
-    }
-
-    class MetodePembayaran {
-        <<interface>>
-        +getNamaMetode() String
-        +getDeskripsi() String
-        +butuhBukti() boolean
-        +getInstruksiTujuan(String infoGrup) String
-        +buatPembayaran(long id, String nama, String judul, double jumlah, String bukti) Pembayaran
-    }
-
-    class MetodeTunai
-    class MetodeTransfer
-
-    class PembayaranRepository {
-        <<interface>>
-        +simpan(Pembayaran p) void
-        +perbarui(Pembayaran p) void
-        +cariById(long id) Pembayaran
-        +ambilAntreanMenunggu() List~Pembayaran~
-        +ambilRiwayat() List~Pembayaran~
-        +catatPemasukanKas(Pembayaran p, String verifikator) void
-    }
-
-    class InMemoryPembayaranRepository
-
-    class PembayaranService {
-        -PembayaranRepository repository
-        -List~MetodePembayaran~ daftarMetode
-        +ajukanPembayaran(...) Pembayaran
-        +setujuiPembayaran(long id, String verifikator) Pembayaran
-        +tolakPembayaran(long id, String verifikator, String alasan) Pembayaran
-    }
-
-    class Main
-
-    Pembayaran <|-- PembayaranTunai
-    Pembayaran <|-- PembayaranNonTunai
-    MetodePembayaran <|.. MetodeTunai
-    MetodePembayaran <|.. MetodeTransfer
-    PembayaranRepository <|.. InMemoryPembayaranRepository
-    PembayaranService --> PembayaranRepository
-    PembayaranService --> MetodePembayaran
-    Main --> PembayaranService
-```
+![Class Diagram Modul Tagihan, Pembayaran, dan Verifikasi](./mermaid-diagram.svg)
 
 ---
 
-## 2. Alasan Desain OOP & SOLID (10 File)
+## 2. Alasan Desain OOP & SOLID (Sesuai Komponen 9)
 
-- **`abstract class Pembayaran` -> `PembayaranTunai` & `PembayaranNonTunai` (`model/`):** Dipakai sebagai induk karena kedua jenis pembayaran berbagi data dan siklus verifikasi (`Menunggu` -> `Disetujui`/`Ditolak`), tetapi berbeda pada aturan validasi bukti. Pemanggilan `validasiKelengkapan()` dan `getRingkasanBukti()` berjalan secara polimorfik tanpa `if`/`switch` jenis.
-- **`interface MetodePembayaran` -> `MetodeTunai` & `MetodeTransfer` (`metode/`):** Dipilih sebagai interface strategi karena setiap kanal bayar mendefinisikan instruksi tujuan dan pembuatan objek `Pembayaran` masing-masing. Penambahan metode baru (misalnya `MetodeQris`) saat demo OCP tidak mengubah `PembayaranService`.
-- **`interface PembayaranRepository` -> `InMemoryPembayaranRepository` (`repository/`):** Memisahkan akses penyimpanan data dan pencatatan pemasukan kas dari entitas maupun logika bisnis (SRP). Saat terintegrasi penuh, implementasi ini dapat diganti ke JDBC/PostgreSQL tanpa mengubah service.
-- **`PembayaranService` (`service/`) & `Main` (`Main.java`):** `PembayaranService` menerima `PembayaranRepository` dan `List<MetodePembayaran>` lewat constructor (DIP) dan hanya mengurus logika bisnis, sementara `Main` hanya menangani menu dan input terminal (SRP).
-- **Enkapsulasi Penuh:** Seluruh atribut bersifat `private` tanpa properti `public`, dan perubahan status pembayaran hanya terjadi melalui method `setujui()` serta `tolak()` yang memvalidasi aturan bisnis.
+- **`abstract class Pembayaran` → `PembayaranTunai` & `PembayaranNonTunai`:** Dipilih sebagai `abstract class` karena kedua jenis pembayaran berbagi atribut data dan siklus verifikasi (`setujui()`, `tolak()`), namun berbeda pada aturan validasi bukti. Pemanggilan `validasiKelengkapan()` dan `getRingkasanBukti()` berjalan secara polimorfik lewat tipe induk `Pembayaran` tanpa `if`/`switch` jenis.
+- **`interface MetodePembayaran` → `MetodeTunai` & `MetodeTransfer`:** Dipilih sebagai `interface` karena hanya menetapkan kontrak perilaku kanal bayar (instruksi tujuan, kebutuhan bukti, dan pembuatan objek `Pembayaran`) tanpa menyimpan state bersama. Penambahan metode baru (misalnya `MetodeQris`) tidak memerlukan perubahan pada `PembayaranService` maupun alur `MenuPembayaran` (OCP).
+- **`interface PembayaranRepository` & `TagihanRepository` → `PembayaranRepositoryDB` & `TagihanRepositoryDB`:** Dipakai sebagai `interface` agar kontrak akses database dipisah per domain (ISP) dan terlepas dari detail JDBC PostgreSQL. `PembayaranService` serta `TagihanService` menerima interface tersebut lewat constructor sehingga tidak bergantung pada class database konkret (DIP).
+- **Pemisahan `PembayaranService`, `TagihanService`, `PembayaranMapper`, `TagihanAnggotaItem`, dan `MenuPembayaran`:** Logika bisnis (`Service`), eksekusi SQL/transaksi (`RepositoryDB`), konversi baris `ResultSet` (`PembayaranMapper`), DTO tagihan (`TagihanAnggotaItem`), dan antarmuka CLI (`MenuPembayaran`) dipisah sesuai SRP agar tidak ada SQL di entitas maupun file tampilan.
+- **Enkapsulasi & Polimorfisme Statis:** Seluruh atribut entitas bersifat `private` tanpa properti `public`, dan perubahan status pembayaran hanya terjadi melalui `setujui()`/`tolak()` yang tervalidasi. *Method overloading* diterapkan pada `ajukanPembayaran(...)` di `PembayaranService` serta `sudahAdaPembayaranAktif(...)` di `PembayaranRepository`.
 
 ---
 
-## 3. Cara Kompilasi, Menjalankan, dan Demo OCP
+## 3. Pemetaan Spesifikasi Minimal & Cara Menjalankan (`All/Simkas`)
+
+| Komponen Panduan | Penerapan pada Modul di `All/Simkas` |
+|---|---|
+| **Class (≥ 3 konkret)** | 11 class konkret (`PembayaranTunai`, `PembayaranNonTunai`, `MetodeTunai`, `MetodeTransfer`, `PembayaranService`, `TagihanService`, `PembayaranRepositoryDB`, `TagihanRepositoryDB`, `PembayaranMapper`, `TagihanAnggotaItem`, `MenuPembayaran`). |
+| **Enkapsulasi** | Semua field `private`; akses melalui constructor, getter, dan method bisnis `setujui()` / `tolak()`. |
+| **Pewarisan & Polimorfisme** | `Pembayaran` → `PembayaranTunai`, `PembayaranNonTunai` (*overriding* 4 abstract method, dipanggil lewat tipe `Pembayaran`); *overloading* di `ajukanPembayaran(...)` dan `sudahAdaPembayaranAktif(...)`. |
+| **Interface (≥ 1 + 2 impl)** | `MetodePembayaran` (`MetodeTunai`, `MetodeTransfer`), serta `PembayaranRepository` & `TagihanRepository`. |
+| **SRP & DIP** | Pemisahan Model–Service–Repository–Mapper–CLI (SRP); `PembayaranService` & `TagihanService` menerima interface repository/metode lewat constructor dari `MenuPembayaran` (DIP). |
+| **OCP & Demo Tambah Jenis** | Tambah `MetodeQris implements MetodePembayaran` di `com.simkas.pembayaran` dan daftarkan `new MetodeQris()` di `MenuPembayaran.daftarMetode` tanpa mengubah `PembayaranService`. |
 
 ```bash
-cd "Ibni_Andarta/PembayaranVerifikasi"
-mkdir -p out
-javac -d out src/model/*.java src/metode/*.java src/repository/*.java src/service/*.java src/*.java
-java -cp out Main
+# Kompilasi dan jalankan aplikasi terintegrasi (pastikan PostgreSQL aktif)
+cd "All/Simkas"
+./build.sh
+./run.sh
 ```
-
-### Skenario Demo OCP (Tambah 1 Jenis Baru)
-1. Buat 1 file baru `src/metode/MetodeQris.java` yang mengimplementasikan `MetodePembayaran` (mengembalikan `new PembayaranNonTunai(..., "QRIS")`).
-2. Tambahkan `new MetodeQris()` ke `daftarMetode` di `src/Main.java`.
-3. `PembayaranService`, `Pembayaran`, dan `PembayaranRepository` tidak perlu diubah sama sekali, namun pilihan QRIS langsung tampil dan tervalidasi di menu terminal.
