@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1630.9933333333333 2096.6" width="1630.9933333333333" height="2096.6" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="cls-inherit" markerWidth="12" markerHeight="10" refX="12" refY="5" orient="auto-start-reverse">
+    <polygon points="0 0, 12 5, 0 10" fill="var(--bg)" stroke="var(--_arrow)" stroke-width="1.5" />
+  </marker>
+  <marker id="cls-composition" markerWidth="12" markerHeight="10" refX="0" refY="5" orient="auto-start-reverse">
+    <polygon points="6 0, 12 5, 6 10, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+  <marker id="cls-aggregation" markerWidth="12" markerHeight="10" refX="0" refY="5" orient="auto-start-reverse">
+    <polygon points="6 0, 12 5, 6 10, 0 5" fill="var(--bg)" stroke="var(--_arrow)" stroke-width="1.5" />
+  </marker>
+  <marker id="cls-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto-start-reverse">
+    <polyline points="0 0, 8 3, 0 6" fill="none" stroke="var(--_arrow)" stroke-width="1.5" />
+  </marker>
+</defs>
+<polyline class="class-relationship" data-from="MenuPembayaran" data-to="TagihanService" data-type="association" data-marker-at="to" data-label="memanggil" points="1353.26,168 1353.26,178 589.9513333333333,178 589.9513333333332,361.6333333333333" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="MenuPembayaran" data-to="PembayaranService" data-type="association" data-marker-at="to" data-label="memanggil" points="1419.96,168 1419.96,188 1197.76,188 1197.76,308.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="MenuPembayaran" data-to="MetodePembayaran" data-type="association" data-marker-at="to" data-label="daftarMetode" points="1486.6599999999999,168 1486.66,676.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="PembayaranService" data-to="PembayaranRepository" data-type="association" data-marker-at="to" data-label="DIP constructor" points="1073.31,516.3 1073.31,526.3 915.518,526.3 915.5179999999999,656.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="PembayaranService" data-to="MetodePembayaran" data-type="association" data-marker-at="to" data-label="DIP constructor" points="1322.21,516.3 1322.21,606.5999999999999 1382.3266666666666,606.5999999999999 1382.3266666666666,676.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="PembayaranService" data-to="Pembayaran" data-type="dependency" data-marker-at="to" data-label="validasi &amp; verifikasi" points="1197.76,516.3 1197.76,1444.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="TagihanService" data-to="TagihanRepository" data-type="association" data-marker-at="to" data-label="DIP constructor" points="504.78466666666657,489.6333333333333 504.78466666666657,526.3 295.4999999999999,526.3 295.5,696.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="TagihanService" data-to="TagihanAnggotaItem" data-type="dependency" data-marker-at="to" data-label="mengembalikan" points="675.1179999999999,489.6333333333333 675.1179999999998,1196.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="MetodePembayaran" data-to="MetodeTunai" data-type="realization" data-marker-at="from" points="1382.3266666666666,840.5999999999999 1382.3266666666666,870.5999999999999 1127.76,870.5999999999999 1127.76,1088.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="MetodePembayaran" data-to="MetodeTransfer" data-type="realization" data-marker-at="from" points="1486.66,840.5999999999999 1486.66,950.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="MetodeTunai" data-to="PembayaranTunai" data-type="dependency" data-marker-at="to" data-label="membuat" points="1127.76,1136.6 1127.76,1394.6 892.5426666666666,1394.6 892.5426666666667,1908.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="MetodeTransfer" data-to="PembayaranNonTunai" data-type="dependency" data-marker-at="to" data-label="membuat" points="1486.66,998.5999999999999 1486.66,1858.6 1305.0766666666666,1858.6 1305.0766666666666,1908.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="Pembayaran" data-to="PembayaranTunai" data-type="inheritance" data-marker-at="from" points="1142.2933333333333,1848.6 1142.2933333333333,1858.6 944.3926666666666,1858.6 944.3926666666666,1908.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="Pembayaran" data-to="PembayaranNonTunai" data-type="inheritance" data-marker-at="from" points="1253.2266666666667,1848.6 1253.2266666666667,1908.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="PembayaranRepository" data-to="PembayaranRepositoryDB" data-type="realization" data-marker-at="from" points="915.5179999999999,860.5999999999999 915.5179999999999,920.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="PembayaranRepositoryDB" data-to="PembayaranMapper" data-type="dependency" data-marker-at="to" data-label="memetakan ResultSet" points="915.5179999999999,1028.6 915.518,1276.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="PembayaranMapper" data-to="PembayaranTunai" data-type="dependency" data-marker-at="to" data-label="membuat" points="875.4513333333333,1344.6 875.4513333333332,1858.6 840.6926666666666,1858.6 840.6926666666667,1908.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="PembayaranMapper" data-to="PembayaranNonTunai" data-type="dependency" data-marker-at="to" data-label="membuat" points="955.5846666666666,1344.6 955.5846666666666,1868.6 1201.3766666666666,1868.6 1201.3766666666666,1908.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<polyline class="class-relationship" data-from="TagihanRepository" data-to="TagihanRepositoryDB" data-type="realization" data-marker-at="from" points="295.5,820.5999999999999 295.5,940.5999999999999" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-start="url(#cls-inherit)" />
+<polyline class="class-relationship" data-from="TagihanRepositoryDB" data-to="TagihanAnggotaItem" data-type="dependency" data-marker-at="to" data-label="membuat" points="295.5,1008.5999999999999 295.5000000000001,1146.6 614.7846666666666,1146.6 614.7846666666666,1196.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#cls-arrow)" />
+<g class="class-node" data-id="MenuPembayaran" data-label="MenuPembayaran">
+  <rect x="1286.56" y="40" width="266.79999999999995" height="128" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1286.56" y="40" width="266.79999999999995" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1419.96" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">MenuPembayaran</text>
+  <line x1="1286.56" y1="72" x2="1553.36" y2="72" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1294.56" y="86" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">database</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Database</tspan></text>
+  <text x="1294.56" y="106" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">input</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">InputHelper</tspan></text>
+  <text x="1294.56" y="126" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">daftarMetode</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~MetodePembayaran~</tspan></text>
+  <line x1="1286.56" y1="140" x2="1553.36" y2="140" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1294.56" y="154" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">jalankan(SesiAplikasi sesi)</tspan></text>
+</g>
+<g class="class-node" data-id="PembayaranService" data-label="PembayaranService">
+  <rect x="948.86" y="308.3" width="497.79999999999995" height="208" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="948.86" y="308.3" width="497.79999999999995" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1197.76" y="324.3" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PembayaranService</text>
+  <line x1="948.86" y1="340.3" x2="1446.6599999999999" y2="340.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="956.86" y="354.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">repository</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">PembayaranRepository</tspan></text>
+  <text x="956.86" y="374.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">daftarMetode</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~MetodePembayaran~</tspan></text>
+  <line x1="948.86" y1="388.3" x2="1446.6599999999999" y2="388.3" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="956.86" y="402.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ajukanPembayaran(...)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Pembayaran</tspan></text>
+  <text x="956.86" y="422.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">setujuiPembayaran(long id, String verifikator)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Pembayaran</tspan></text>
+  <text x="956.86" y="442.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">tolakPembayaran(long id, String verifikator, String alasan)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Pembayaran</tspan></text>
+  <text x="956.86" y="462.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilAntreanMenunggu()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~Pembayaran~</tspan></text>
+  <text x="956.86" y="482.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilRiwayat()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~Pembayaran~</tspan></text>
+  <text x="956.86" y="502.3" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilRiwayatPengguna()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~Pembayaran~</tspan></text>
+</g>
+<g class="class-node" data-id="TagihanService" data-label="TagihanService">
+  <rect x="334.4513333333332" y="361.6333333333333" width="511" height="128" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="334.4513333333332" y="361.6333333333333" width="511" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="589.9513333333332" y="377.6333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TagihanService</text>
+  <line x1="334.4513333333332" y1="393.6333333333333" x2="845.4513333333332" y2="393.6333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="342.4513333333332" y="407.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">repository</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">TagihanRepository</tspan></text>
+  <line x1="334.4513333333332" y1="421.6333333333333" x2="845.4513333333332" y2="421.6333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="342.4513333333332" y="435.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">buatTagihanUntukSemua(...)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">long</tspan></text>
+  <text x="342.4513333333332" y="455.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilTagihanAnggota(int idGrup, int idPengguna)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~TagihanAnggotaItem~</tspan></text>
+  <text x="342.4513333333332" y="475.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilRingkasanTagihanGrup(int idGrup)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~TagihanAnggotaItem~</tspan></text>
+</g>
+<g class="class-node" data-id="MetodePembayaran" data-label="MetodePembayaran" data-annotation="interface">
+  <rect x="1277.9933333333333" y="676.5999999999999" width="313" height="164" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1277.9933333333333" y="676.5999999999999" width="313" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1434.4933333333333" y="688.5999999999999" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;interface&gt;&gt;</text>
+  <text x="1434.4933333333333" y="706.5999999999999" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">MetodePembayaran</text>
+  <line x1="1277.9933333333333" y1="724.5999999999999" x2="1590.9933333333333" y2="724.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1277.9933333333333" y1="732.5999999999999" x2="1590.9933333333333" y2="732.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1285.9933333333333" y="746.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getNamaMetode()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1285.9933333333333" y="766.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getDeskripsi()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1285.9933333333333" y="786.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">butuhBukti()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="1285.9933333333333" y="806.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getInstruksiTujuan(String infoGrup)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1285.9933333333333" y="826.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">buatPembayaran(...)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Pembayaran</tspan></text>
+</g>
+<g class="class-node" data-id="MetodeTunai" data-label="MetodeTunai">
+  <rect x="1067.76" y="1088.6" width="120" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1067.76" y="1088.6" width="120" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1127.76" y="1104.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">MetodeTunai</text>
+  <line x1="1067.76" y1="1120.6" x2="1187.76" y2="1120.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1067.76" y1="1128.6" x2="1187.76" y2="1128.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+<g class="class-node" data-id="MetodeTransfer" data-label="MetodeTransfer">
+  <rect x="1426.66" y="950.5999999999999" width="120" height="48" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1426.66" y="950.5999999999999" width="120" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1486.66" y="966.5999999999999" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">MetodeTransfer</text>
+  <line x1="1426.66" y1="982.5999999999999" x2="1546.66" y2="982.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="1426.66" y1="990.5999999999999" x2="1546.66" y2="990.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+<g class="class-node" data-id="Pembayaran" data-label="Pembayaran" data-annotation="abstract">
+  <rect x="1031.3600000000001" y="1444.6" width="332.8" height="404" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1031.3600000000001" y="1444.6" width="332.8" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1197.7600000000002" y="1456.6" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="1197.7600000000002" y="1474.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Pembayaran</text>
+  <line x1="1031.3600000000001" y1="1492.6" x2="1364.16" y2="1492.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1039.3600000000001" y="1506.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">idPembayaran</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">long</tspan></text>
+  <text x="1039.3600000000001" y="1526.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">idTagihanAnggota</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">long</tspan></text>
+  <text x="1039.3600000000001" y="1546.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">namaAnggota</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1039.3600000000001" y="1566.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">judulTagihan</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1039.3600000000001" y="1586.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">jumlah</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">double</tspan></text>
+  <text x="1039.3600000000001" y="1606.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">tanggalPembayaran</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">LocalDateTime</tspan></text>
+  <text x="1039.3600000000001" y="1626.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">berkasBukti</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1039.3600000000001" y="1646.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">status</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1039.3600000000001" y="1666.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">diverifikasiOleh</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1039.3600000000001" y="1686.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">catatanPenolakan</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <line x1="1031.3600000000001" y1="1700.6" x2="1364.16" y2="1700.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1039.3600000000001" y="1714.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)"># </tspan><tspan fill="var(--_text-sec)">Pembayaran(...)</tspan></text>
+  <text x="1039.3600000000001" y="1734.6" class="mono" dy="0.35em" font-size="11" font-weight="400" font-style="italic"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getNamaMetode()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">* String</tspan></text>
+  <text x="1039.3600000000001" y="1754.6" class="mono" dy="0.35em" font-size="11" font-weight="400" font-style="italic"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">wajibBukti()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">* boolean</tspan></text>
+  <text x="1039.3600000000001" y="1774.6" class="mono" dy="0.35em" font-size="11" font-weight="400" font-style="italic"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">validasiKelengkapan()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">* void</tspan></text>
+  <text x="1039.3600000000001" y="1794.6" class="mono" dy="0.35em" font-size="11" font-weight="400" font-style="italic"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getRingkasanBukti()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">* String</tspan></text>
+  <text x="1039.3600000000001" y="1814.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">setujui(String verifikator)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="1039.3600000000001" y="1834.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">tolak(String verifikator, String alasan)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="PembayaranTunai" data-label="PembayaranTunai">
+  <rect x="788.8426666666667" y="1908.6" width="207.4" height="128" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="788.8426666666667" y="1908.6" width="207.4" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="892.5426666666667" y="1924.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PembayaranTunai</text>
+  <line x1="788.8426666666667" y1="1940.6" x2="996.2426666666667" y2="1940.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="788.8426666666667" y1="1948.6" x2="996.2426666666667" y2="1948.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="796.8426666666667" y="1962.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getNamaMetode()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="796.8426666666667" y="1982.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">wajibBukti()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="796.8426666666667" y="2002.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">validasiKelengkapan()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="796.8426666666667" y="2022.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getRingkasanBukti()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+</g>
+<g class="class-node" data-id="PembayaranNonTunai" data-label="PembayaranNonTunai">
+  <rect x="1149.5266666666666" y="1908.6" width="207.4" height="148" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1149.5266666666666" y="1908.6" width="207.4" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1253.2266666666667" y="1924.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PembayaranNonTunai</text>
+  <line x1="1149.5266666666666" y1="1940.6" x2="1356.9266666666667" y2="1940.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1157.5266666666666" y="1954.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">namaKanal</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <line x1="1149.5266666666666" y1="1968.6" x2="1356.9266666666667" y2="1968.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="1157.5266666666666" y="1982.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getNamaMetode()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="1157.5266666666666" y="2002.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">wajibBukti()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="1157.5266666666666" y="2022.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">validasiKelengkapan()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="1157.5266666666666" y="2042.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">getRingkasanBukti()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+</g>
+<g class="class-node" data-id="PembayaranRepository" data-label="PembayaranRepository" data-annotation="interface">
+  <rect x="716.1179999999999" y="656.5999999999999" width="398.8" height="204" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="716.1179999999999" y="656.5999999999999" width="398.8" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="915.5179999999999" y="668.5999999999999" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;interface&gt;&gt;</text>
+  <text x="915.5179999999999" y="686.5999999999999" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PembayaranRepository</text>
+  <line x1="716.1179999999999" y1="704.5999999999999" x2="1114.918" y2="704.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="716.1179999999999" y1="712.5999999999999" x2="1114.918" y2="712.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="724.1179999999999" y="726.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">simpan(Pembayaran p)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="724.1179999999999" y="746.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">cariById(long id)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Pembayaran</tspan></text>
+  <text x="724.1179999999999" y="766.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilAntreanMenunggu()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~Pembayaran~</tspan></text>
+  <text x="724.1179999999999" y="786.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilRiwayat()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~Pembayaran~</tspan></text>
+  <text x="724.1179999999999" y="806.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilRiwayatPengguna()</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~Pembayaran~</tspan></text>
+  <text x="724.1179999999999" y="826.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">setujuiDenganKas(Pembayaran p, String verifikator)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+  <text x="724.1179999999999" y="846.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">tolakDanPerbarui(Pembayaran p)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">void</tspan></text>
+</g>
+<g class="class-node" data-id="PembayaranRepositoryDB" data-label="PembayaranRepositoryDB">
+  <rect x="827.256" y="920.5999999999999" width="176.52399999999997" height="108" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="827.256" y="920.5999999999999" width="176.52399999999997" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="915.5179999999999" y="936.5999999999999" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PembayaranRepositoryDB</text>
+  <line x1="827.256" y1="952.5999999999999" x2="1003.78" y2="952.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="835.256" y="966.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">database</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Database</tspan></text>
+  <text x="835.256" y="986.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">idGrup</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="835.256" y="1006.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">idPengguna</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">int</tspan></text>
+  <line x1="827.256" y1="1020.5999999999999" x2="1003.78" y2="1020.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+<g class="class-node" data-id="PembayaranMapper" data-label="PembayaranMapper">
+  <rect x="795.318" y="1276.6" width="240.4" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="795.318" y="1276.6" width="240.4" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="915.518" y="1292.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PembayaranMapper</text>
+  <line x1="795.318" y1="1308.6" x2="1035.718" y2="1308.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="795.318" y1="1316.6" x2="1035.718" y2="1316.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="803.318" y="1330.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">mapRow(ResultSet rs)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Pembayaran</tspan></text>
+</g>
+<g class="class-node" data-id="TagihanRepository" data-label="TagihanRepository" data-annotation="interface">
+  <rect x="40" y="696.5999999999999" width="511" height="124" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="696.5999999999999" width="511" height="48" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="295.5" y="708.5999999999999" text-anchor="middle" dy="0.35em" font-size="10" font-weight="500" font-style="italic" fill="var(--_text-muted)">&lt;&lt;interface&gt;&gt;</text>
+  <text x="295.5" y="726.5999999999999" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TagihanRepository</text>
+  <line x1="40" y1="744.5999999999999" x2="551" y2="744.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="40" y1="752.5999999999999" x2="551" y2="752.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="48" y="766.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">buatTagihanUntukSemua(...)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">long</tspan></text>
+  <text x="48" y="786.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilTagihanAnggota(int idGrup, int idPengguna)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~TagihanAnggotaItem~</tspan></text>
+  <text x="48" y="806.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">+ </tspan><tspan fill="var(--_text-sec)">ambilRingkasanTagihanGrup(int idGrup)</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">List~TagihanAnggotaItem~</tspan></text>
+</g>
+<g class="class-node" data-id="TagihanRepositoryDB" data-label="TagihanRepositoryDB">
+  <rect x="220.57600000000002" y="940.5999999999999" width="149.84799999999998" height="68" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="220.57600000000002" y="940.5999999999999" width="149.84799999999998" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="295.5" y="956.5999999999999" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TagihanRepositoryDB</text>
+  <line x1="220.57600000000002" y1="972.5999999999999" x2="370.424" y2="972.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="228.57600000000002" y="986.5999999999999" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">database</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">Database</tspan></text>
+  <line x1="220.57600000000002" y1="1000.5999999999999" x2="370.424" y2="1000.5999999999999" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+<g class="class-node" data-id="TagihanAnggotaItem" data-label="TagihanAnggotaItem">
+  <rect x="554.4513333333332" y="1196.6" width="181" height="188" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="554.4513333333332" y="1196.6" width="181" height="32" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="644.9513333333332" y="1212.6" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TagihanAnggotaItem</text>
+  <line x1="554.4513333333332" y1="1228.6" x2="735.4513333333332" y2="1228.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="562.4513333333332" y="1242.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">idTagihanAnggota</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">long</tspan></text>
+  <text x="562.4513333333332" y="1262.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">idTagihan</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">long</tspan></text>
+  <text x="562.4513333333332" y="1282.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">judul</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="562.4513333333332" y="1302.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">jumlah</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">BigDecimal</tspan></text>
+  <text x="562.4513333333332" y="1322.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">tenggatWaktu</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">LocalDate</tspan></text>
+  <text x="562.4513333333332" y="1342.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">deskripsi</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <text x="562.4513333333332" y="1362.6" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-faint)">- </tspan><tspan fill="var(--_text-sec)">status</tspan><tspan fill="var(--_text-faint)">: </tspan><tspan fill="var(--_text-muted)">String</tspan></text>
+  <line x1="554.4513333333332" y1="1376.6" x2="735.4513333333332" y2="1376.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+</g>
+<text x="558.7723333333332" y="230.15" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">memanggil</text>
+<text x="1166.5810000000001" y="230.15" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">memanggil</text>
+<text x="1525.67" y="404.29999999999995" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">daftarMetode</text>
+<text x="871.568" y="578.4499999999999" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">DIP constructor</text>
+<text x="1278.26" y="578.4499999999999" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">DIP constructor</text>
+<text x="1250.729" y="966.5999999999999" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">validasi &amp; verifikasi</text>
+<text x="251.54999999999993" y="578.4499999999999" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">DIP constructor</text>
+<text x="632.0589999999999" y="750.5999999999999" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">mengembalikan</text>
+
+
+<text x="1100.739" y="1282.6" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">membuat</text>
+<text x="1459.639" y="1282.6" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">membuat</text>
+
+
+
+<text x="859.0939999999999" y="1104.6" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">memetakan ResultSet</text>
+<text x="848.4303333333332" y="1638.6" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">membuat</text>
+<text x="928.5636666666666" y="1638.6" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">membuat</text>
+
+<text x="268.4790000000001" y="1104.6" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">membuat</text>
+</svg>
